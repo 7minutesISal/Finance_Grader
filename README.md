@@ -1,14 +1,16 @@
 Automated Finance Grader
 
-this is tool for finance deratio, ROE , other(Now have two option) and read file csv only because now I can do in csv (sorry HAHAH in future I maybe better than now) 
+this is tool for finance deratio, ROE , other(Now have two option) and read file csv only because now I can do in csv (sorry HAHAH in future I maybe better than now)
+
+and your file should in same finance program file
 
 Project Structure
-- main.py this is center program
-- Selection.py this selection data file choose index(something) 
-- automated_Finance_Grader.py class center connet data with calculate and return value to condition
-- calculate_automated_finance.py class calculate ROE , De_ratio and other
-- importdata.py class condition
-- Test my finance.csv example file for use this program
+- main.py - this is center program
+- Selection.py - this selection data file choose index(something) 
+- automated_Finance_Grader.py - class center connet data with calculate and return value to condition
+- calculate_automated_finance.py - class calculate ROE , De_ratio and other
+- importdata.py - class condition
+- Test my finance.csv - example file for use this program
 
 this program use Module
 - pandas 3.0.2
