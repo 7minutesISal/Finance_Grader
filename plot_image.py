@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 import Selection
-import calculate_automated_finance
+from main_moduls import stock
 
 class graph:
     def __init__(self,Total_debt_ser, equity_ser, Netincome_ser, ShareHolder_ser):
@@ -17,7 +17,7 @@ class graph:
             stock_name = Selection.df.loc[i, "index"]
 
             #input raw data to calculate for graph
-            calculate = calculate_automated_finance.financial_calculate(
+            calculate = stock(
                 total_debt=self.total_debt[i],
                 equity=self.equity[i],
                 NetIncome=self.NetIncome[i],
@@ -25,7 +25,7 @@ class graph:
             )
             try: #calculate data
                 De = calculate.calculate_de_ratio()
-                roe = calculate.calculate_ROE()
+                roe = calculate.calculate_Roe()
 
                 de_ratios.append(De)
                 Roe.append(roe)

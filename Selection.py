@@ -1,5 +1,9 @@
 import pandas as pd
 import os
+import openpyxl
+
+def open_file_excel():
+    return pd.read_excel(file_address, index_col=0, engine="openpyxl").T
 
 #file_address = input("Address file Excel(stock.xlsx)")
 file_name = input("Name File :")
@@ -15,7 +19,8 @@ file_name_safe = os.path.basename(file_name)
 file_address = os.path.join(Current_address_file, file_name_safe)
 
 if file_name_safe.endswith('.xlsx') or file_name_safe.endswith('.xls'):#cheak this excel
-    df = pd.read_excel(file_address, index_col=0).T
+    df = open_file_excel()
+    #df = pd.read_excel(file_address, index_col=0, engine="openpyxl").T
 else:
     df = pd.read_csv(file_address, encoding='utf-8', index_col=0).T
 
@@ -42,4 +47,4 @@ def choose_and_change():
     return df[selection]
 
 if __name__ == "__main__":
-    print(choose_and_change())
+    open_file_excel()

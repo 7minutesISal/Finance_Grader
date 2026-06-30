@@ -1,33 +1,38 @@
 Automated Finance Grader
 
-this is tool for finance deratio, ROE , other(Now have two option) and read file csv and excel but excel not work okay, it in Progress, now I add graph already (sorry HAHAH in future I maybe better than now)
+this is tool for finance deratio, ROE , other(Now have two option) and read file csv and excel,yfinance it in Progress (sorry HAHAH in future I maybe better than now)
 
 and location your file should in same location finance program file
 
 Project Structure
 - main.py - this is center program
+- main_moduls.py include moduls about condition, calculate
 - Selection.py - this selection data file choose index(something) 
-- automated_Finance_Grader.py - class center connet data with calculate and return value to condition
-- calculate_automated_finance.py - class calculate ROE , De_ratio and other
-- importdata.py - class condition
-- Test my finance.csv - example file for use this program
 - plot_image.py - create graph
 
 this program use Module
 - pandas 3.0.2
 - os
 - matplotlib 3.10.9
+- openpyxl
 
 In Progress
-- excel calculate , graph , condition , other
+- calculate about ROA, other
 - yfinance
 
 program work in csv like this
-Stockname,PTT,CPALL
+Stockname,NVA,GOLD
 Total_debt,100,150
 equity,20,50
 NetIncome,15,30
 Shareholder,120,200
+
+Program work in excel like this
+Stockname   NVD GOLD
+Total_debt  100 150
+equity      20  50
+NetIncome   15  30
+Shareholder 120 200
 
 you can install like this
 pip install -r requirements.txt

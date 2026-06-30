@@ -1,6 +1,7 @@
-from automated_Finance_Grader import inputdata
+from main_moduls import stock
 import plot_image
 import Selection #import module
+import pandas as pd
 
 def calculate_all_stock():
     print("choose for calculate\n -----")
@@ -17,6 +18,7 @@ def calculate_all_stock():
     print("Choose Shareholder")
     ShareHolder_ser = Selection.choose_and_change()
 
+    excel_data_report = []
     for i in range(len(Selection.df)):#See data in selection.df
         stock_name = Selection.df.loc[i, "index"] # Look stock name in selection.df by use loc
         #input data one stock at the time
@@ -26,17 +28,35 @@ def calculate_all_stock():
         ShareHolder = ShareHolder_ser[i]
 
         #input raw data to calculate for grader
-        grader = inputdata(
+        New_stock = stock(
+            name=stock_name,
             total_debt=Total_debt,
             equity=equity,
             NetIncome=Netincome,
             Shareholder=ShareHolder
         )
-        
-        print(f"\n-- Stock Name : {stock_name} --"),
-        print(f"{grader.de_ratio_calculate_succeed()}"),
-        print(f"{grader.ROE_calculate_succeed()}")
 
+        de_ratio_report = New_stock.condition_de_ratio()
+        Roe_report = New_stock.condition_Roe()
+
+        excel_data_report.append({
+            "Stock name" : stock_name,
+            "total debt" : Total_debt,
+            "Equity" : equity,
+            "NetIncome" : Netincome,
+            "Shareholder" : ShareHolder,
+            "de Ratio" : de_ratio_report,
+            "Roe" : Roe_report
+        })
+
+        print(f"\n {stock_name} ")
+        print(f"{New_stock.condition_de_ratio()}")
+        print(f"{New_stock.condition_Roe()}")
+
+    excel_export(
+        excel_file=excel_data_report
+        )
+    
     #this is function graph,input data 
     graph_Open(
         Total_debt_ser=Total_debt_ser,
@@ -44,7 +64,12 @@ def calculate_all_stock():
         Netincome_ser=Netincome_ser,
         ShareHolder_ser=ShareHolder_ser
         )
-        
+
+def excel_export(excel_file):
+    df_report = pd.DataFrame(excel_file)
+    output_name = "Financial_Grader_Report.xlsx"
+    return df_report.to_excel(output_name, index=False, engine='openpyxl')
+
 def graph_Open(Total_debt_ser,equity_ser,Netincome_ser,ShareHolder_ser):#this function graph
     Choice = ['Yes','No']
     for number , Text in enumerate(Choice):
