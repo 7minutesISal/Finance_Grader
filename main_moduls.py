@@ -48,9 +48,9 @@ class stock:
     def condition_Roe(self):
         Roe = self.calculate_Roe()
         if Roe < 10:
-            return f"ROE | {Roe} It kinna Bad |"
+            return f"ROE | {Roe:.2f} It kinna Bad |"
         elif Roe >= 10 and Roe < 15 :
-            return f"ROE | {Roe} It.. uhh... GOOD |"
+            return f"ROE | {Roe:.2f} It.. uhh... GOOD |"
         elif Roe >= 15:
-            return f"ROE | {Roe} WOW, IT GOOD |"
+            return f"ROE | {Roe:.2f} WOW, IT GOOD |"
         

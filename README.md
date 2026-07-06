@@ -1,6 +1,6 @@
 Automated Finance Grader
 
-this is tool for finance deratio, ROE , other(Now have two option) and read file csv and excel,yfinance it in Progress (sorry HAHAH in future I maybe better than now)
+this is tool for finance deratio, ROE , other(Now have two option) and read file csv and excel, Now you can use yfinance alright (sorry HAHAH in future I maybe better than now)
 
 and location your file should in same location finance program file
 
@@ -18,21 +18,20 @@ this program use Module
 
 In Progress
 - calculate about ROA, other
-- yfinance
 
 program work in csv like this
-Stockname,NVA,GOLD
-Total_debt,100,150
-equity,20,50
-NetIncome,15,30
-Shareholder,120,200
+- Stockname,NVA,GOLD
+- Total_debt,100,150
+- equity,20,50
+- NetIncome,15,30
+- Shareholder,120,200
 
 Program work in excel like this
-Stockname   NVD GOLD
-Total_debt  100 150
-equity      20  50
-NetIncome   15  30
-Shareholder 120 200
+- Stockname   NVD GOLD
+- Total_debt  100 150
+- equity      20  50
+- NetIncome   15  30
+- Shareholder 120 200
 
 you can install like this
 pip install -r requirements.txt
